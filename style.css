@@ -1,0 +1,184 @@
+/* Mots Flash - style.css
+   Cinema noir & gold theme, responsive + animations */
+:root{
+  --bg:#070707;
+  --panel:#0f0f0f;
+  --muted:#cfcfcf;
+  --gold:#F5B642;
+  --accent:#d3a24a;
+  --glass: rgba(255,255,255,0.04);
+  --maxw:1200px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:linear-gradient(180deg,var(--bg),#0b0b0b);
+  color:var(--muted);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Page transition helpers */
+.page{opacity:1; transition: opacity 400ms ease;}
+.page--exiting{opacity:0}
+
+/* Navbar */
+.navbar{
+  position:fixed; top:0; left:0; right:0;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 24px; gap:12px;
+  background:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.2));
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  z-index:999;
+  backdrop-filter: blur(6px);
+}
+.logo{display:flex; align-items:center; gap:10px; color:var(--gold); font-weight:700; font-size:1.05rem}
+.nav-links{display:flex; gap:16px; align-items:center}
+.nav-link{color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:6px; transition:all .25s}
+.nav-link:hover{color:var(--gold); background:var(--glass)}
+.nav-link.active{color:var(--gold); box-shadow:0 4px 18px rgba(245,182,66,0.06) inset}
+
+/* menu toggle (mobile) */
+.menu-toggle{display:none; background:none; border:1px solid rgba(255,255,255,0.04); color:var(--muted); padding:8px 10px; border-radius:6px}
+
+/* Hero - Accueil */
+.hero{
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:120px 20px 60px;
+  background-image: url('images/bg-hero.jpg');
+  background-size:cover; background-position:center;
+  position:relative; overflow:hidden;
+}
+.hero-overlay{position:absolute; inset:0; background:linear-gradient(to bottom, rgba(3,3,3,0.6), rgba(3,3,3,0.7)); mix-blend-mode:multiply}
+.hero-inner{position:relative; z-index:2; max-width:var(--maxw); padding:40px; animation:slideUp .9s ease both}
+.hero-title{font-size:clamp(1.6rem, 4.6vw, 3.8rem); margin:0 0 12px; color:#fff; letter-spacing: -1px}
+.hero-title span{color:var(--gold)}
+.hero-sub{margin-bottom:18px; color: #e6e6e6; max-width:820px; margin-left:auto; margin-right:auto}
+.hero-actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+.btn{background:var(--gold); color:#071014; padding:12px 20px; border-radius:8px; text-decoration:none; font-weight:600; transition:transform .18s ease, box-shadow .18s}
+.btn:hover{transform:translateY(-4px); box-shadow:0 10px 30px rgba(245,182,66,0.12)}
+.btn--ghost{background:transparent; border:1px solid rgba(245,182,66,0.12); color:var(--muted)}
+
+/* Page header */
+.page-header{padding:120px 20px 20px; text-align:center}
+.page-header h1{color:#fff; margin-bottom:6px}
+.page-header p{color:#cfcfcf; margin-top:0}
+
+/* Grid and cards */
+.services-grid, .portfolio-gallery, .apropos-grid, .contact-grid{
+  display:grid; gap:22px; padding:30px 20px; max-width:var(--maxw); margin:0 auto;
+}
+.services-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.service-card, .portfolio-item, .apropos-card, .contact-infos{background:linear-gradient(180deg,var(--panel), #121212); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)}
+.service-card h3{color:var(--gold)}
+.service-card ul{margin:8px 0 0 16px}
+
+/* Portfolio */
+.portfolio-gallery{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.portfolio-item img{width:100%; height:170px; object-fit:cover; border-radius:8px; display:block; transition:transform .35s ease}
+.portfolio-item:hover img{transform:scale(1.04)}
+
+/* Contact */
+.contact-grid{grid-template-columns:1fr 360px}
+.contact-form input, .contact-form textarea{width:100%; padding:10px; margin-top:8px; background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted); border-radius:8px}
+.contact-form label{font-weight:600}
+.contact-form button{margin-top:12px}
+
+/* Footer */
+.site-footer{padding:28px 20px; text-align:center; color:#9e9e9e; border-top:1px solid rgba(255,255,255,0.02); margin-top:40px}
+
+/* Animations & reveal */
+.fade-in{opacity:0; transform:translateY(18px); transition:all .7s cubic-bezier(.2,.9,.2,1)}
+.fade-in.visible{opacity:1; transform:none}
+@keyframes slideUp{from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:none}}
+
+/* Small screens */
+@media (max-width:900px){
+  .contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-links{display:none; position:fixed; inset:auto 0 0 0; bottom:0; left:0; right:0; background:#070707; padding:12px; gap:12px; justify-content:center}
+  .nav-links.show{display:flex}
+  .menu-toggle{display:block}
+  .hero{padding-top:100px}
+  .portfolio-item img{height:150px}
+}
+
+/* Utility */
+.hidden{display:none}
+/* Décorations visuelles */
+.decorations {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Effet lumière de studio */
+.light-beam {
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 60%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,215,100,0.2), transparent 80%);
+  transform: rotate(10deg);
+  animation: moveLight 8s ease-in-out infinite alternate;
+}
+
+@keyframes moveLight {
+  0% { left: -30%; opacity: 0.4; }
+  100% { left: 70%; opacity: 0.8; }
+}
+
+/* Particules dorées */
+.particles span {
+  position: absolute;
+  bottom: 0;
+  width: 6px; height: 6px;
+  background: #f5b642;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: floatUp 10s infinite ease-in-out;
+}
+.particles span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.particles span:nth-child(2) { left: 30%; animation-delay: 2s; }
+.particles span:nth-child(3) { left: 50%; animation-delay: 4s; }
+.particles span:nth-child(4) { left: 70%; animation-delay: 6s; }
+.particles span:nth-child(5) { left: 90%; animation-delay: 8s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* Barres de film cinéma */
+.film-bars::before,
+.film-bars::after {
+  content: "";
+  position: absolute;
+  top: 0; width: 100%; height: 10px;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255,255,255,0.05) 0 10px,
+    transparent 10px 20px
+  );
+}
+.film-bars::after { bottom: 0; top: auto; }
+
+/* Texte animé typewriter */
+.typed-text {
+  position: absolute;
+  bottom: 50px;
+  width: 100%;
+  text-align: center;
+  color: #f5b642;
+  font-size: 1.3em;
+  letter-spacing: 2px;
+}
+

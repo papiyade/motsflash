@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Services - Mots Flash</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #F5B642;
+      --dark: #0a0a0a;
+      --gray: #1a1a1a;
+      --light: #ffffff;
+      --accent: #ff6b35;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--dark);
+      color: var(--light);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(245, 182, 66, 0.1);
+      animation: slideDown 0.6s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      color: var(--light);
+      text-decoration: none;
+      font-size: 0.95rem;
+      position: relative;
+      transition: color 0.3s ease;
+      padding: 0.5rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--light);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Page Header */
+    .page-header {
+      padding: 10rem 5% 5rem;
+      text-align: center;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--gray) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(245, 182, 66, 0.1), transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .page-header p {
+      font-size: clamp(1.1rem, 2vw, 1.3rem);
+      color: rgba(255, 255, 255, 0.8);
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 0.8s ease-out 0.2s backwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Services Grid */
+    .services-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 5rem 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .service-card {
+      background: linear-gradient(135deg, var(--gray), rgba(26, 26, 26, 0.8));
+      padding: 2.5rem;
+      border-radius: 20px;
+      border: 1px solid rgba(245, 182, 66, 0.1);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      animation: fadeInScale 0.6s ease-out backwards;
+    }
+
+    .service-card:nth-child(1) { animation-delay: 0.1s; }
+    .service-card:nth-child(2) { animation-delay: 0.2s; }
+    .service-card:nth-child(3) { animation-delay: 0.3s; }
+    .service-card:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(245, 182, 66, 0.1), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s ease, transform 0.6s ease;
+      transform: scale(0);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(245, 182, 66, 0.2);
+    }
+
+    .service-card:hover::after {
+      opacity: 1;
+    }
+
+    .service-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card > p {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card ul {
+      list-style: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card li {
+      padding: 0.6rem 0;
+      padding-left: 1.8rem;
+      position: relative;
+      color: rgba(255, 255, 255, 0.7);
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .service-card li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover li {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .service-card li:hover {
+      transform: translateX(5px);
+    }
+
+    .service-card li:hover::before {
+      transform: translateX(3px);
+    }
+
+    /* Icon decoration */
+    .service-card h3::before {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+      bottom: -10px;
+      left: 0;
+      transition: width 0.4s ease;
+    }
+
+    .service-card:hover h3::before {
+      width: 100px;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 2rem 5%;
+      background: var(--dark);
+      border-top: 1px solid rgba(245, 182, 66, 0.1);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+    }
+
+    /* Background decoration */
+    .bg-decoration {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 182, 66, 0.05), transparent);
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .floating-shape:nth-child(1) {
+      width: 300px;
+      height: 300px;
+      top: 10%;
+      left: 5%;
+      animation-delay: 0s;
+    }
+
+    .floating-shape:nth-child(2) {
+      width: 200px;
+      height: 200px;
+      top: 60%;
+      right: 10%;
+      animation-delay: -7s;
+    }
+
+    .floating-shape:nth-child(3) {
+      width: 250px;
+      height: 250px;
+      bottom: 10%;
+      left: 30%;
+      animation-delay: -14s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      33% {
+        transform: translate(30px, -30px) scale(1.1);
+      }
+      66% {
+        transform: translate(-20px, 20px) scale(0.9);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(10, 10, 10, 0.98);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1rem;
+        display: none;
+        border-bottom: 1px solid rgba(245, 182, 66, 0.1);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        padding: 3rem 5%;
+      }
+
+      .page-header {
+        padding: 8rem 5% 4rem;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background decoration -->
+  <div class="bg-decoration">
+    <div class="floating-shape"></div>
+    <div class="floating-shape"></div>
+    <div class="floating-shape"></div>
+  </div>
+
+  <header class="navbar">
+    <a class="logo" href="index.html">Mots Flash</a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="services.html" class="nav-link active">Services</a>
+      <a href="portfolio.html" class="nav-link">Portfolio</a>
+      <a href="apropos.html" class="nav-link">À propos</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <button class="menu-toggle" aria-label="ouvrir le menu">☰</button>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <h1>Nos services</h1>
+      <p>Solutions complètes de la pré-production à la post-production.</p>
+    </section>
+
+    <section class="services-grid">
+      <article class="service-card">
+        <h3>Production vidéo</h3>
+        <p>Scénario, tournage, direction artistique et production complète (films, pubs, clips).</p>
+        <ul>
+          <li>Scénarisation & storyboards</li>
+          <li>Tournage multi-caméra</li>
+          <li>Direction photo</li>
+        </ul>
+      </article>
+
+      <article class="service-card">
+        <h3>Montage & étalonnage</h3>
+        <p>Montage professionnel, color grading et mastering pour un rendu cinéma.</p>
+        <ul>
+          <li>Montage créatif</li>
+          <li>Color grading (DaVinci Resolve)</li>
+          <li>Mixage audio</li>
+        </ul>
+      </article>
+
+      <article class="service-card">
+        <h3>Motion design & VFX</h3>
+        <p>Animations, effets visuels et habillages graphiques pour renforcer votre message.</p>
+        <ul>
+          <li>Motion graphics</li>
+          <li>Compositing</li>
+          <li>SFX</li>
+        </ul>
+      </article>
+
+      <article class="service-card">
+        <h3>Captation d'événements</h3>
+        <p>Captation live, résumés, interviews et aftermovies pour événements culturels et corporate.</p>
+        <ul>
+          <li>Captation live multi-caméra</li>
+          <li>Streaming / diffusion</li>
+          <li>Clips événementiels</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>&copy; 2025 Mots Flash — Production audiovisuelle</small>
+  </footer>
+
+  <script>
+    // Menu mobile toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.navbar')) {
+        navLinks.classList.remove('active');
+      }
+    });
+
+    // Parallax effect on scroll
+    window.addEventListener('scroll', () => {
+      const shapes = document.querySelectorAll('.floating-shape');
+      const scrolled = window.pageYOffset;
+      
+      shapes.forEach((shape, index) => {
+        const speed = 0.5 + (index * 0.2);
+        shape.style.transform = `translateY(${scrolled * speed}px)`;
+      });
+    });
+  </script>
+</body>
+</html>

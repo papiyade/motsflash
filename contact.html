@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact - Mots Flash</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body class="page page--fade">
+  <header class="navbar">
+    <a class="logo" href="index.html">Mots Flash</a>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="services.html" class="nav-link">Services</a>
+      <a href="portfolio.html" class="nav-link">Portfolio</a>
+      <a href="apropos.html" class="nav-link">À propos</a>
+      <a href="contact.html" class="nav-link active">Contact</a>
+    </nav>
+    <button class="menu-toggle" aria-label="ouvrir le menu">☰</button>
+  </header>
+
+  <main class="page-content contact-page">
+    <section class="page-header">
+      <h1>Contactez-nous</h1>
+      <p>Parlez-nous de votre projet — nous vous répondrons rapidement.</p>
+    </section>
+
+    <section class="contact-grid">
+      <form class="contact-form fade-in" action="https://formsubmit.co/contact@motsflash.com" method="POST">
+        <!-- If you use FormSubmit replace contact@motsflash.com with your real email or configure a formsubmit token -->
+        <input type="hidden" name="_captcha" value="false">
+        <label for="nom">Nom complet</label>
+        <input id="nom" name="nom" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="tel">Téléphone (optionnel)</label>
+        <input id="tel" name="tel" type="tel">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+
+        <button type="submit" class="btn">Envoyer</button>
+      </form>
+
+      <div class="contact-infos fade-in">
+        <h3>Infos</h3>
+        <p><strong>Adresse :</strong> Médina, Avenue Centenaire, Dakar, Sénégal</p>
+        <p><strong>Téléphone :</strong> +221 71 009 79 82</p>
+        <p><strong>Email :</strong> contact@motsflash.com</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>&copy; 2025 Mots Flash</small>
+  </footer>
+</body>
+</html>
